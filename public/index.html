@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PING RIVALS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ════════════════════ SCREEN 1: START ════════════════════ -->
+    <section id="screen-start" class="screen active">
+      <div class="panel">
+        <h1 class="logo">PING<span>RIVALS</span></h1>
+        <p class="tagline">Real-time multiplayer Pong · server-authoritative</p>
+
+        <label class="field">
+          <span>Player name</span>
+          <input id="name-input" type="text" maxlength="16" placeholder="Enter a name" autocomplete="off" />
+        </label>
+
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-label">Total Hits</span>
+            <span class="stat-val" id="stat-hits">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Points Won</span>
+            <span class="stat-val" id="stat-points">0</span>
+          </div>
+        </div>
+
+        <!-- Racket progression -->
+        <div class="equip-block">
+          <div class="equip-head">
+            <span>Racket</span>
+            <select id="select-racket" class="equip-select"></select>
+          </div>
+          <div class="ability-desc" id="racket-desc"></div>
+          <div class="progress">
+            <div class="progress-bar" id="racket-progress"></div>
+          </div>
+          <div class="progress-label" id="racket-progress-label"></div>
+        </div>
+
+        <!-- Ball progression -->
+        <div class="equip-block">
+          <div class="equip-head">
+            <span>Ball</span>
+            <select id="select-ball" class="equip-select"></select>
+          </div>
+          <div class="ability-desc" id="ball-desc"></div>
+          <div class="progress">
+            <div class="progress-bar ball-bar" id="ball-progress"></div>
+          </div>
+          <div class="progress-label" id="ball-progress-label"></div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-create" class="btn primary">Create Room</button>
+        </div>
+        <div class="join-row">
+          <input id="join-code" type="text" maxlength="4" placeholder="CODE" class="code-input" autocomplete="off" />
+          <button id="btn-join" class="btn">Join Room</button>
+        </div>
+        <p class="hint">Ball skin used in a match is decided by <b>Player 1</b> (the room creator).</p>
+        <p class="error" id="start-error"></p>
+      </div>
+    </section>
+
+    <!-- ════════════════════ SCREEN 2: LOBBY / EQUIP ════════════════════ -->
+    <section id="screen-lobby" class="screen">
+      <div class="panel">
+        <h2 class="screen-title">LOBBY</h2>
+
+        <div class="code-display">
+          <span class="code-label">ROOM CODE</span>
+          <div class="code-big-row">
+            <span id="room-code" class="code-big">----</span>
+            <button id="btn-copy" class="btn small">Copy</button>
+          </div>
+          <span class="copy-feedback" id="copy-feedback"></span>
+        </div>
+
+        <div class="lobby-players">
+          <div class="lobby-player" id="lobby-p1">
+            <span class="lp-tag">P1</span>
+            <span class="lp-name">—</span>
+            <span class="lp-equip"></span>
+          </div>
+          <div class="vs">VS</div>
+          <div class="lobby-player" id="lobby-p2">
+            <span class="lp-tag">P2</span>
+            <span class="lp-name">waiting…</span>
+            <span class="lp-equip"></span>
+          </div>
+        </div>
+
+        <!-- Re-equip in the lobby -->
+        <div class="equip-block">
+          <div class="equip-head">
+            <span>Your Racket</span>
+            <select id="lobby-racket" class="equip-select"></select>
+          </div>
+          <div class="ability-desc" id="lobby-racket-desc"></div>
+        </div>
+        <div class="equip-block">
+          <div class="equip-head">
+            <span>Your Ball</span>
+            <select id="lobby-ball" class="equip-select"></select>
+          </div>
+          <div class="ability-desc" id="lobby-ball-desc"></div>
+        </div>
+
+        <div class="status" id="lobby-status">Waiting for opponent…</div>
+        <button id="btn-leave-lobby" class="btn ghost">Leave</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════ SCREEN 3: GAME ════════════════════ -->
+    <section id="screen-game" class="screen">
+      <div class="hud">
+        <div class="hud-side left">
+          <div class="hud-name" id="hud-name-left">P1</div>
+          <div class="hud-racket" id="hud-racket-left"></div>
+        </div>
+        <div class="hud-score">
+          <span id="score-left">0</span>
+          <span class="dash">—</span>
+          <span id="score-right">0</span>
+        </div>
+        <div class="hud-side right">
+          <div class="hud-name" id="hud-name-right">P2</div>
+          <div class="hud-racket" id="hud-racket-right"></div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="900" height="506"></canvas>
+        <div class="overlay" id="game-overlay"></div>
+      </div>
+
+      <div class="game-footer">
+        <div class="ability-indicator" id="ability-indicator"></div>
+        <div class="match-hits">Hits this match: <span id="match-hits">0</span></div>
+        <div class="controls-hint">W/S or ↑/↓ to move · SPACE for ability</div>
+      </div>
+    </section>
+
+    <!-- ════════════════════ SCREEN 4: END ════════════════════ -->
+    <section id="screen-end" class="screen">
+      <div class="panel">
+        <h2 class="screen-title" id="end-title">MATCH OVER</h2>
+        <div class="end-score" id="end-score">0 — 0</div>
+        <div class="end-rewards">
+          <div class="reward">
+            <span class="reward-label">Hits earned</span>
+            <span class="reward-val" id="end-hits">+0</span>
+          </div>
+          <div class="reward">
+            <span class="reward-label">Points earned</span>
+            <span class="reward-val" id="end-points">+0</span>
+          </div>
+        </div>
+        <div class="unlock-note" id="end-unlock"></div>
+        <div class="btn-row">
+          <button id="btn-rematch" class="btn primary">Rematch</button>
+          <button id="btn-back" class="btn">Back to Lobby</button>
+        </div>
+        <div class="status" id="end-status"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Socket.IO client is served by the server at this path -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

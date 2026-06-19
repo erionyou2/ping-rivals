@@ -1,0 +1,26 @@
+{
+  "name": "ping-rivals",
+  "version": "1.0.0",
+  "description": "Real-time multiplayer Pong over the internet with racket & ball progression. Server-authoritative netcode (Node + Express + Socket.IO) and a vanilla JS + Canvas client.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "pong",
+    "multiplayer",
+    "socket.io",
+    "game",
+    "canvas"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

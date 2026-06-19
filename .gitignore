@@ -1,0 +1,11 @@
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Runtime persistence (player stats). Comment out the next line if you WANT
+# to commit save data; by default we keep it local/ephemeral.
+server/data/players.json
+
+.env
+.DS_Store
+*.log
